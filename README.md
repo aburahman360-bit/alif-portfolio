@@ -1,67 +1,43 @@
 # Muhammad Alif Izzuddin — Portfolio
 
-A static portfolio site built from my CV. No build step and no dependencies:
-open `index.html` in a browser.
+A static portfolio site built from my CV. No build step, no dependencies, no
+web fonts and no JavaScript beyond one line that sets the footer year. Open
+`index.html` in a browser.
 
 ```
-index.html                      markup, metadata and JSON-LD
-styles.css                      cascade layers, themes, layout, print styles
-script.js                       progressive-enhancement behaviour
-favicon.svg                     monogram icon
+index.html                      content, metadata and JSON-LD
+styles.css                      all styling, including dark mode and print
+favicon.svg                     icon
 site.webmanifest                installable-app metadata
-Muhammad-Alif-Izzuddin-CV.pdf   linked by the "Download CV" button
+Muhammad-Alif-Izzuddin-CV.pdf   linked from "Download CV"
 ```
 
-## HTML
+## Design
 
-Semantic HTML5: `<header>`/`<main>`/`<section>`/`<article>`/
-`<address>`, `<time datetime>` on every date, `<dl>` for the stat and contact
-pairs, `<data value>` for the animated counters, and `<abbr title>` on acronyms
-(SDLC, UAT, MSSQL, ERP) so readers can hover or tap for the full name.
+The page is set like a printed résumé. Section labels sit in a narrow left
+column and the content runs beside them; below 720px the labels move above
+their section. Rules between sections do the work that cards and shadows did
+before.
 
-The `<head>` carries a description, Open Graph and Twitter card tags, per-scheme
-`theme-color`, a web app manifest and a `schema.org/Person` JSON-LD block for
-search engines and link previews.
+Type is one serif stack (Iowan Old Style, Charter, Sitka Text, Cambria,
+Georgia), so each platform uses a good serif it already has. Dates, labels and
+tags use the system sans at a smaller size. The only colour is the rust link
+accent, `#9a3412` in light mode and `#f0a178` in dark.
 
-## CSS
-
-No preprocessor. The stylesheet uses:
-
-| Feature | Used for |
-| --- | --- |
-| `@layer` | Cascade order: reset → tokens → base → layout → components → utilities |
-| Native nesting | Grouping state and descendant rules with their component |
-| `:has()` | The project filter and the open-menu header state, without JavaScript |
-| Container queries | Project cards adapt to their own width, not the viewport |
-| `subgrid` | Card headers, descriptions and tags line up across a row |
-| `@property` | Typed custom property so the hero glow can animate smoothly |
-| Scroll-driven animations | `animation-timeline: view()` / `scroll()` drive reveals and the progress bar |
-| `clamp()` / `color-mix()` | Fluid type scale and palette derived from a single accent |
-| Logical properties | `inline-size`, `margin-block`, `inset-inline` throughout |
-| `text-wrap: balance` | Headings break evenly instead of leaving orphans |
-
-It honours `prefers-color-scheme`,
-`prefers-reduced-motion`, `prefers-contrast` and `prefers-reduced-transparency`.
-A print stylesheet lays the page out for paper and spells out link targets.
-
-### Theming
-
-Colours live as custom properties on `:root` (light) and
-`:root[data-theme="dark"]`. A tiny inline script in `<head>` applies the stored
-or system theme before first paint, so there is no flash of the wrong palette.
-
-## JavaScript
-
-The page works without it. Reveal animations only hide content once the
-script has added a `.js` class to `<html>`, so if the script is blocked or
-fails, everything stays visible. In browsers with scroll-driven animations, CSS
-runs the reveals and the progress bar and the script skips that work.
+Dark mode follows the operating system through `prefers-color-scheme`; there is
+no toggle. `prefers-contrast: more` darkens the secondary text and rules. The
+print stylesheet drops the navigation, turns links black and prints LinkedIn's
+URL next to it.
 
 ## Editing
 
-Content lives in `index.html`. To add a project, copy an `<article class="project">`
-block and set `data-focus` to any of `government`, `integration`, `maintenance`.
-The CSS filter picks it up with no other changes.
+All content is in `index.html`. To add a job or project, copy an
+`<article class="entry">` block. Projects use `entry entry--tight`. List the
+newest first.
+
+To change the palette, edit the custom properties at the top of `styles.css`:
+the first `:root` block is light mode, the one inside
+`@media (prefers-color-scheme: dark)` is dark.
 
 ## Deploying to GitHub Pages
 
@@ -83,7 +59,7 @@ The CSS filter picks it up with no other changes.
    - Source: **Deploy from a branch**
    - Branch: **main**, folder: **/ (root)** → **Save**
 
-4. Wait ~1 minute, then reload the Pages settings page for the live URL.
+4. Wait about a minute, then reload the Pages settings page for the live URL.
 
 To update later: edit the files, then `git add . && git commit -m "Update" && git push`.
 

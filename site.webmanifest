@@ -1,12 +1,12 @@
 {
   "name": "Muhammad Alif Izzuddin — System Developer",
   "short_name": "Alif Izzuddin",
-  "description": "Portfolio of Muhammad Alif Izzuddin, System & Web Developer.",
+  "description": "Muhammad Alif Izzuddin, system and web developer in Kuala Lumpur.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0e14",
-  "theme_color": "#0b0e14",
+  "background_color": "#faf8f3",
+  "theme_color": "#faf8f3",
   "icons": [
     {
       "src": "favicon.svg",

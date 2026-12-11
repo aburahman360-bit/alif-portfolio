@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,9 +7,9 @@
 <title>Muhammad Alif Izzuddin — System Developer</title>
 <meta name="description" content="Muhammad Alif Izzuddin, system and web developer in Kuala Lumpur. Three years on Malaysian government and enterprise systems: web modules, MSSQL stored procedures and REST API integration.">
 <meta name="author" content="Muhammad Alif Izzuddin">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 
 <!-- Social sharing -->
 <meta property="og:type" content="profile">
@@ -22,20 +22,7 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="styles.css">
-
-<!-- Set the stored theme before first paint so there is no flash of the wrong palette. -->
-<script>
-  try {
-    var t = localStorage.getItem('alif-portfolio-theme');
-    document.documentElement.dataset.theme =
-      (t === 'light' || t === 'dark') ? t
-      : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  } catch (e) { /* private mode — keep the default */ }
-</script>
 
 <script type="application/ld+json">
 {
@@ -67,376 +54,226 @@
 </script>
 </head>
 
-<body>
+<body id="top">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="nav__inner container">
-    <a class="nav__brand" href="#top">
-      <span class="nav__mark" aria-hidden="true">AI</span>
-      <span class="nav__name">Alif Izzuddin</span>
-    </a>
-
-    <nav class="nav__links" id="navLinks" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="nav__actions">
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme">
-        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/></svg>
-        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a7 7 0 0 0 11.1 11.1Z"/></svg>
-      </button>
-      <button class="icon-btn nav__burger" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-  <div class="nav__progress" id="progress" role="presentation"></div>
+<header class="masthead page">
+  <a class="masthead__name" href="#top">Alif Izzuddin</a>
+  <nav aria-label="Sections">
+    <ul class="masthead__links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
-<main id="main">
+<main id="main" class="page">
 
-  <!-- ───────────────────────── HERO ───────────────────────── -->
-  <section class="hero" id="top" aria-labelledby="heroTitle">
-    <div class="hero__glow" aria-hidden="true"></div>
-
-    <div class="container hero__inner">
-      <p class="hero__eyebrow reveal">Kuala Lumpur, Malaysia</p>
-
-      <h1 class="hero__title reveal" id="heroTitle">Muhammad Alif<br>Izzuddin</h1>
-
-      <p class="hero__role reveal">
-        System Developer<span class="dot" aria-hidden="true">·</span>Web
-        Development<span class="dot" aria-hidden="true">·</span><abbr title="Application Programming Interface">API</abbr>
-        Integration
-      </p>
-
-      <p class="hero__lede reveal">
-        I build and maintain Malaysian government and enterprise systems: web modules,
-        the <abbr title="Microsoft SQL Server">MSSQL</abbr> stored procedures behind them,
-        and <abbr title="Representational State Transfer">REST</abbr> API links between
-        <abbr title="Enterprise Resource Planning">ERP</abbr> platforms.
-      </p>
-
-      <div class="hero__cta reveal">
-        <a class="btn btn--primary" href="#projects">View projects</a>
-        <a class="btn btn--ghost" href="Muhammad-Alif-Izzuddin-CV.pdf" download type="application/pdf">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>
-          Download CV
-        </a>
-        <a class="btn btn--ghost" href="#contact">Get in touch</a>
-      </div>
-
-      <dl class="hero__stats reveal">
-        <div>
-          <dt>Years experience</dt>
-          <dd><data value="3" data-count="3" data-suffix="+">3+</data></dd>
-        </div>
-        <div>
-          <dt>Major projects</dt>
-          <dd><data value="6" data-count="6">6</data></dd>
-        </div>
-        <div>
-          <dt>Certifications</dt>
-          <dd><data value="4" data-count="4">4</data></dd>
-        </div>
-      </dl>
-    </div>
+  <section class="intro" aria-labelledby="name">
+    <h1 id="name">Muhammad Alif Izzuddin</h1>
+    <p class="intro__role">System developer, Kuala Lumpur</p>
+    <p class="intro__lede">
+      I build and maintain Malaysian government and enterprise systems: web modules,
+      the <abbr title="Microsoft SQL Server">MSSQL</abbr> stored procedures behind them,
+      and <abbr title="Representational State Transfer">REST</abbr> API links between
+      <abbr title="Enterprise Resource Planning">ERP</abbr> platforms.
+    </p>
+    <ul class="intro__links">
+      <li><a href="Muhammad-Alif-Izzuddin-CV.pdf" download type="application/pdf">Download CV <span class="meta">(PDF)</span></a></li>
+      <li><a href="mailto:muhammadalifizzuddindzali@gmail.com">Email</a></li>
+      <li><a href="https://linkedin.com/in/alif-izzuddin/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
   </section>
 
-  <!-- ───────────────────────── ABOUT ───────────────────────── -->
-  <section class="section" id="about" aria-labelledby="aboutTitle">
-    <div class="container">
-      <p class="section__kicker reveal">01 — About</p>
-      <h2 class="section__title reveal" id="aboutTitle">What I do</h2>
+  <section class="sect" id="about" aria-labelledby="aboutTitle">
+    <h2 class="sect__label" id="aboutTitle">About</h2>
+    <div class="sect__body prose">
+      <p>
+        I&rsquo;m a developer at Century Software in Kuala Lumpur. Since October 2022 I&rsquo;ve
+        built and maintained web systems for government and enterprise clients, including the
+        <abbr title="Ministry of Finance Malaysia">MOF</abbr> and
+        <abbr title="Small and Medium Enterprise Corporation Malaysia">SME Corp</abbr> Malaysia.
+      </p>
+      <p>
+        Most days that means HTML, CSS, Java and MSSQL. I write the stored procedures that move
+        the data, connect ERP systems to other platforms over REST APIs, and pick up tier-2 and
+        tier-3 support once a system is live.
+      </p>
+      <p>
+        I&rsquo;m in the room for the whole
+        <abbr title="Software Development Life Cycle">SDLC</abbr>: requirements meetings,
+        sprint planning, <abbr title="User Acceptance Testing">UAT</abbr> and report design.
+      </p>
 
-      <div class="about">
-        <div class="about__text reveal">
-          <p>
-            I&rsquo;m a developer at Century Software in Kuala Lumpur. Since October 2022 I&rsquo;ve
-            built and maintained web systems for government and enterprise clients, including the
-            <abbr title="Ministry of Finance Malaysia">MOF</abbr> and
-            <abbr title="Small and Medium Enterprise Corporation Malaysia">SME Corp</abbr> Malaysia.
-          </p>
-          <p>
-            Most days that means HTML, CSS, Java and MSSQL. I write the stored procedures that move
-            the data, connect ERP systems to other platforms over REST APIs, and pick up tier-2 and
-            tier-3 support once a system is live.
-          </p>
-          <p>
-            I&rsquo;m in the room for the whole
-            <abbr title="Software Development Life Cycle">SDLC</abbr>: requirements meetings,
-            sprint planning, <abbr title="User Acceptance Testing">UAT</abbr> and report design.
-          </p>
-        </div>
-
-        <aside class="about__cards" aria-label="Highlights">
-          <article class="card card--accent reveal">
-            <h3>Highlights</h3>
-            <ul class="ticks">
-              <li>Built the <strong>SPA</strong>, <strong>SPS</strong> and <strong>MyBPI</strong> government modules and connected them to ERP portals such as Government Resource Planning (<abbr title="Government Resource Planning">GRP</abbr>).</li>
-              <li>Wrote and tuned MSSQL stored procedures that replaced manual data handling, and the errors that came with it.</li>
-              <li>Completed courses on the Claude API, Claude Code, and Acumatica&rsquo;s REST and OData APIs.</li>
-            </ul>
-          </article>
-        </aside>
-      </div>
-
-      <h3 class="subhead reveal" id="expertiseTitle">Core expertise</h3>
-      <ul class="grid grid--expertise" aria-labelledby="expertiseTitle">
-        <li class="tile reveal"><span class="tile__num" aria-hidden="true">SDLC</span><p>The full development life cycle</p></li>
-        <li class="tile reveal"><span class="tile__num" aria-hidden="true">WEB</span><p>Web and system development</p></li>
-        <li class="tile reveal"><span class="tile__num" aria-hidden="true">DB</span><p>MSSQL administration and stored procedures</p></li>
-        <li class="tile reveal"><span class="tile__num" aria-hidden="true">API</span><p>REST API integration</p></li>
-        <li class="tile reveal"><span class="tile__num" aria-hidden="true">OPS</span><p>Maintenance and tier-2/3 support</p></li>
-        <li class="tile reveal"><span class="tile__num" aria-hidden="true">UAT</span><p>UAT and sprint planning</p></li>
-        <li class="tile reveal"><span class="tile__num" aria-hidden="true">RPT</span><p>Report design and module customisation</p></li>
-        <li class="tile reveal"><span class="tile__num" aria-hidden="true">X-B</span><p>Working with overseas partners</p></li>
+      <h3 class="minor">Highlights</h3>
+      <ul class="bullets">
+        <li>Built the SPA, SPS and MyBPI government modules and connected them to ERP portals such as Government Resource Planning (<abbr title="Government Resource Planning">GRP</abbr>).</li>
+        <li>Wrote and tuned MSSQL stored procedures that replaced manual data handling, and the errors that came with it.</li>
+        <li>Completed courses on the Claude API, Claude Code, and Acumatica&rsquo;s REST and OData APIs.</li>
       </ul>
     </div>
   </section>
 
-  <!-- ─────────────────────── EXPERIENCE ─────────────────────── -->
-  <section class="section section--alt" id="experience" aria-labelledby="expTitle">
-    <div class="container">
-      <p class="section__kicker reveal">02 — Experience</p>
-      <h2 class="section__title reveal" id="expTitle">Where I&rsquo;ve worked</h2>
+  <section class="sect" id="experience" aria-labelledby="expTitle">
+    <h2 class="sect__label" id="expTitle">Experience</h2>
+    <div class="sect__body">
 
-      <ol class="timeline">
-        <li class="timeline__item reveal">
-          <div class="timeline__meta">
-            <span class="badge badge--live">Current</span>
-            <p class="timeline__dates">
-              <time datetime="2022-10">Oct 2022</time> &ndash; Present
-            </p>
-          </div>
-          <article class="timeline__body">
-            <h3>Developer</h3>
-            <p class="timeline__org">Century Software (M) Sdn. Bhd.</p>
-            <ul class="bullets">
-              <li>Build and ship web modules for several government and enterprise projects at once, in HTML, CSS, Java and MSSQL.</li>
-              <li>Handle tier-2/3 support and maintenance for systems in warranty and in production.</li>
-              <li>Connect ERP systems to platforms such as Sistem Pengurusan Aset (SPA) through REST APIs.</li>
-              <li>Write and tune the MSSQL stored procedures behind each system&rsquo;s main data workflows.</li>
-              <li>Join sprint planning and UAT with end users, other teams and international partners, so what we ship matches what the client asked for.</li>
-            </ul>
-          </article>
-        </li>
+      <article class="entry">
+        <header class="entry__head">
+          <h3>Developer <span class="entry__org">Century Software (M) Sdn. Bhd.</span></h3>
+          <p class="meta"><time datetime="2022-10">Oct 2022</time> &ndash; present</p>
+        </header>
+        <ul class="bullets">
+          <li>Build and ship web modules for several government and enterprise projects at once, in HTML, CSS, Java and MSSQL.</li>
+          <li>Handle tier-2/3 support and maintenance for systems in warranty and in production.</li>
+          <li>Connect ERP systems to platforms such as Sistem Pengurusan Aset (SPA) through REST APIs.</li>
+          <li>Write and tune the MSSQL stored procedures behind each system&rsquo;s main data workflows.</li>
+          <li>Join sprint planning and UAT with end users, other teams and international partners, so what we ship matches what the client asked for.</li>
+        </ul>
+      </article>
 
-        <li class="timeline__item reveal">
-          <div class="timeline__meta">
-            <p class="timeline__dates">
-              <time datetime="2022-08">Aug 2022</time> &ndash; <time datetime="2022-10">Oct 2022</time>
-            </p>
-          </div>
-          <article class="timeline__body">
-            <h3>IT Helpdesk</h3>
-            <p class="timeline__org">Startek (Aegis <abbr title="Business Process Outsourcing">BPO</abbr> Malaysia Sdn. Bhd.)</p>
-            <ul class="bullets">
-              <li>Answered technical support calls within <abbr title="Service Level Agreement">SLA</abbr> targets, aiming to fix each issue on the first call.</li>
-              <li>Logged and categorised every inquiry in the ticketing system.</li>
-              <li>Wrote up user-reported problems as technical notes when escalating, so senior tiers didn&rsquo;t have to start from scratch.</li>
-            </ul>
-          </article>
-        </li>
+      <article class="entry">
+        <header class="entry__head">
+          <h3>IT Helpdesk <span class="entry__org">Startek (Aegis <abbr title="Business Process Outsourcing">BPO</abbr> Malaysia Sdn. Bhd.)</span></h3>
+          <p class="meta"><time datetime="2022-08">Aug</time> &ndash; <time datetime="2022-10">Oct 2022</time></p>
+        </header>
+        <ul class="bullets">
+          <li>Answered technical support calls within <abbr title="Service Level Agreement">SLA</abbr> targets, aiming to fix each issue on the first call.</li>
+          <li>Logged and categorised every inquiry in the ticketing system.</li>
+          <li>Wrote up user-reported problems as technical notes when escalating, so senior tiers didn&rsquo;t have to start from scratch.</li>
+        </ul>
+      </article>
 
-        <li class="timeline__item reveal">
-          <div class="timeline__meta">
-            <p class="timeline__dates">
-              <time datetime="2021-10">Oct 2021</time> &ndash; <time datetime="2022-04">Apr 2022</time>
-            </p>
-          </div>
-          <article class="timeline__body">
-            <h3>Web Admin Intern</h3>
-            <p class="timeline__org">Yata Jasa Media Sdn. Bhd.</p>
-            <ul class="bullets">
-              <li>Built front-end pages in HTML and CSS.</li>
-              <li>Kept the company website running and made routine content and UI changes requested by business units.</li>
-              <li>Tested updated pages before they went live.</li>
-              <li>Documented the day-to-day web admin workflows.</li>
-            </ul>
-          </article>
-        </li>
-      </ol>
+      <article class="entry">
+        <header class="entry__head">
+          <h3>Web Admin Intern <span class="entry__org">Yata Jasa Media Sdn. Bhd.</span></h3>
+          <p class="meta"><time datetime="2021-10">Oct 2021</time> &ndash; <time datetime="2022-04">Apr 2022</time></p>
+        </header>
+        <ul class="bullets">
+          <li>Built front-end pages in HTML and CSS.</li>
+          <li>Kept the company website running and made routine content and UI changes requested by business units.</li>
+          <li>Tested updated pages before they went live.</li>
+          <li>Documented the day-to-day web admin workflows.</li>
+        </ul>
+      </article>
+
     </div>
   </section>
 
-  <!-- ──────────────────────── PROJECTS ──────────────────────── -->
-  <section class="section" id="projects" aria-labelledby="projTitle">
-    <div class="container">
-      <p class="section__kicker reveal">03 — Projects</p>
-      <h2 class="section__title reveal" id="projTitle">Projects</h2>
-      <p class="section__lede reveal">Government and enterprise systems I&rsquo;ve worked on at Century Software.</p>
+  <section class="sect" id="projects" aria-labelledby="projTitle">
+    <h2 class="sect__label" id="projTitle">Projects</h2>
+    <div class="sect__body">
+      <p class="sect__note">Government and enterprise systems I&rsquo;ve worked on at Century Software.</p>
 
-      <!-- Filtering is pure CSS: the radio state below is read by :has() in styles.css. -->
-      <fieldset class="filters reveal">
-        <legend class="visually-hidden">Filter projects by focus</legend>
-        <input type="radio" name="projectFilter" id="filterAll" checked>
-        <label for="filterAll">All</label>
-        <input type="radio" name="projectFilter" id="filterGov">
-        <label for="filterGov">Government</label>
-        <input type="radio" name="projectFilter" id="filterInt">
-        <label for="filterInt">Integration</label>
-        <input type="radio" name="projectFilter" id="filterSup">
-        <label for="filterSup">Maintenance</label>
-      </fieldset>
+      <article class="entry entry--tight">
+        <header class="entry__head">
+          <h3>eClaims</h3>
+          <p class="meta">Developer &middot; <time datetime="2025">2025</time>&ndash;<time datetime="2026">26</time></p>
+        </header>
+        <p>Built the core modules of an enterprise claims-processing system in HTML, CSS, JSON and SQL.</p>
+        <ul class="tags"><li>Claims</li><li>Workflows</li><li>SQL</li></ul>
+      </article>
 
-      <div class="grid grid--projects">
+      <article class="entry entry--tight">
+        <header class="entry__head">
+          <h3>SME Rating &amp; Accreditation (MyBPI)</h3>
+          <p class="meta">Developer &middot; <time datetime="2024">2024</time>&ndash;<time datetime="2025">25</time></p>
+        </header>
+        <p>Built and maintained modules in HTML, CSS, JSON and SQL, working in sprints with UAT before release.</p>
+        <ul class="tags"><li>HTML/CSS</li><li>JSON</li><li>SQL</li><li>UAT</li></ul>
+      </article>
 
-        <article class="project reveal" data-focus="government maintenance">
-          <header>
-            <h3>MOF MyResults</h3>
-            <p class="project__role">Developer</p>
-          </header>
-          <p>Added features to the Ministry of Finance&rsquo;s existing web modules and supported them in production.</p>
-          <ul class="tags"><li>Web Modules</li><li>Maintenance</li><li>Government</li></ul>
-        </article>
+      <article class="entry entry--tight">
+        <header class="entry__head">
+          <h3>Sistem Pengurusan Aset (SPA)</h3>
+          <p class="meta">Developer &middot; <time datetime="2023">2023</time>&ndash;<time datetime="2025">25</time></p>
+        </header>
+        <p>Built the asset-management modules on a low-code platform and linked SPA to the ERP over REST APIs.</p>
+        <ul class="tags"><li>REST API</li><li>Low-code</li><li>ERP</li></ul>
+      </article>
 
-        <article class="project reveal" data-focus="government integration">
-          <header>
-            <h3>Sistem Pengurusan Aset (SPA)</h3>
-            <p class="project__role">Developer &middot; <time datetime="2023">2023</time>&ndash;<time datetime="2025">2025</time></p>
-          </header>
-          <p>Built the asset-management modules on a low-code platform and linked SPA to the ERP over REST APIs.</p>
-          <ul class="tags"><li>REST API</li><li>Low-code</li><li>ERP</li></ul>
-        </article>
+      <article class="entry entry--tight">
+        <header class="entry__head">
+          <h3>Sistem Pengurusan Stor (SPS)</h3>
+          <p class="meta">Developer, support &middot; <time datetime="2023">2023</time>&ndash;<time datetime="2025">25</time></p>
+        </header>
+        <p>Maintained the store system&rsquo;s MSSQL backend and fixed issues users reported through the internal ticket log.</p>
+        <ul class="tags"><li>MSSQL</li><li>Support</li><li>Backend</li></ul>
+      </article>
 
-        <article class="project reveal" data-focus="government maintenance">
-          <header>
-            <h3>Sistem Pengurusan Stor (SPS)</h3>
-            <p class="project__role">Developer / Support &middot; <time datetime="2023">2023</time>&ndash;<time datetime="2025">2025</time></p>
-          </header>
-          <p>Maintained the store system&rsquo;s MSSQL backend and fixed issues users reported through the internal ticket log.</p>
-          <ul class="tags"><li>MSSQL</li><li>Support</li><li>Backend</li></ul>
-        </article>
+      <article class="entry entry--tight">
+        <header class="entry__head">
+          <h3>MOF MyResults</h3>
+          <p class="meta">Developer</p>
+        </header>
+        <p>Added features to the Ministry of Finance&rsquo;s existing web modules and supported them in production.</p>
+        <ul class="tags"><li>Web modules</li><li>Maintenance</li><li>Government</li></ul>
+      </article>
 
-        <article class="project reveal" data-focus="government">
-          <header>
-            <h3>SME Rating &amp; Accreditation — MyBPI</h3>
-            <p class="project__role">Developer &middot; <time datetime="2024">2024</time>&ndash;<time datetime="2025">2025</time></p>
-          </header>
-          <p>Built and maintained modules in HTML, CSS, JSON and SQL, working in sprints with UAT before release.</p>
-          <ul class="tags"><li>HTML/CSS</li><li>JSON</li><li>SQL</li><li>UAT</li></ul>
-        </article>
-
-        <article class="project reveal" data-focus="integration">
-          <header>
-            <h3>eClaims</h3>
-            <p class="project__role">Developer &middot; <time datetime="2025">2025</time>&ndash;<time datetime="2026">2026</time></p>
-          </header>
-          <p>Built the core modules of an enterprise claims-processing system in HTML, CSS, JSON and SQL.</p>
-          <ul class="tags"><li>Claims</li><li>Workflows</li><li>SQL</li></ul>
-        </article>
-
-        <article class="project reveal" data-focus="government integration">
-          <header>
-            <h3>Government Resource Planning (GRP)</h3>
-            <p class="project__role">Developer</p>
-          </header>
-          <p>Integrated and maintained modules in the GRP portal, which pulls several operational systems into one place.</p>
-          <ul class="tags"><li>Integration</li><li>Enterprise Portal</li></ul>
-        </article>
-
-        <p class="filters__empty" role="status">No projects match that filter.</p>
-      </div>
+      <article class="entry entry--tight">
+        <header class="entry__head">
+          <h3>Government Resource Planning (GRP)</h3>
+          <p class="meta">Developer</p>
+        </header>
+        <p>Integrated and maintained modules in the GRP portal, which pulls several operational systems into one place.</p>
+        <ul class="tags"><li>Integration</li><li>Enterprise portal</li></ul>
+      </article>
     </div>
   </section>
 
-  <!-- ───────────────────────── SKILLS ───────────────────────── -->
-  <section class="section section--alt" id="skills" aria-labelledby="skillsTitle">
-    <div class="container">
-      <p class="section__kicker reveal">04 — Skills</p>
-      <h2 class="section__title reveal" id="skillsTitle">Languages and tools</h2>
-
-      <div class="grid grid--skills">
-        <article class="card reveal">
-          <h3>Development</h3>
-          <ul class="chips">
-            <li>HTML</li><li>CSS</li><li>Java</li><li>C#</li><li>SQLite</li>
-            <li>Firebase</li><li>JSON</li><li>REST API</li><li>ODATA</li>
-          </ul>
-        </article>
-        <article class="card reveal">
-          <h3>Databases</h3>
-          <ul class="chips"><li>MSSQL</li><li>SQL</li><li>Stored Procedures</li></ul>
-        </article>
-        <article class="card reveal">
-          <h3>Tools &amp; IDEs</h3>
-          <ul class="chips">
-            <li>VS Code</li><li>Visual Studio 2022</li><li>Postman</li><li>Acumatica</li>
-            <li>Claude Code</li><li>Android Studio</li><li>JIRA</li>
-          </ul>
-        </article>
-        <article class="card reveal">
-          <h3>Reporting</h3>
-          <ul class="chips"><li>Microsoft Report Builder</li><li>Jasper Report</li></ul>
-        </article>
-      </div>
+  <section class="sect" id="skills" aria-labelledby="skillsTitle">
+    <h2 class="sect__label" id="skillsTitle">Skills</h2>
+    <div class="sect__body">
+      <dl class="pairs">
+        <dt>Development</dt>
+        <dd><ul class="inline"><li>HTML</li><li>CSS</li><li>Java</li><li>C#</li><li>SQLite</li><li>Firebase</li><li>JSON</li><li>REST API</li><li>OData</li></ul></dd>
+        <dt>Databases</dt>
+        <dd><ul class="inline"><li>MSSQL</li><li>SQL</li><li>Stored procedures</li></ul></dd>
+        <dt>Tools</dt>
+        <dd><ul class="inline"><li>VS Code</li><li>Visual Studio 2022</li><li>Postman</li><li>Acumatica</li><li>Claude Code</li><li>Android Studio</li><li>Jira</li></ul></dd>
+        <dt>Reporting</dt>
+        <dd><ul class="inline"><li>Microsoft Report Builder</li><li>Jasper Report</li></ul></dd>
+      </dl>
     </div>
   </section>
 
-  <!-- ────────────────── EDUCATION & CERTIFICATIONS ────────────────── -->
-  <section class="section" id="education" aria-labelledby="eduTitle">
-    <div class="container">
-      <p class="section__kicker reveal">05 — Background</p>
-      <h2 class="section__title reveal" id="eduTitle">Education &amp; certifications</h2>
+  <section class="sect" id="education" aria-labelledby="eduTitle">
+    <h2 class="sect__label" id="eduTitle">Education</h2>
+    <div class="sect__body">
+      <article class="entry entry--tight">
+        <header class="entry__head">
+          <h3>BSc Computer Science (Software Development), Hons. <span class="entry__org">Universiti Sultan Zainal Abidin</span></h3>
+          <p class="meta"><time datetime="2018">2018</time>&ndash;<time datetime="2022">22</time></p>
+        </header>
+      </article>
 
-      <div class="grid grid--two">
-        <article class="card reveal">
-          <h3>Education</h3>
-          <div class="edu">
-            <p class="edu__degree">Bachelor of Computer Science (Software Development) with Honours</p>
-            <p class="edu__school">Universiti Sultan Zainal Abidin</p>
-            <p class="edu__years">
-              <time datetime="2018">2018</time> &ndash; <time datetime="2022">2022</time>
-            </p>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <h3>Certifications &amp; training</h3>
-          <ul class="certs">
-            <li>Claude Code in Action</li>
-            <li>Building With Claude API</li>
-            <li>Acumatica REST API Developer</li>
-            <li>Acumatica ODATA Developer</li>
-          </ul>
-        </article>
-      </div>
+      <h3 class="minor">Certifications</h3>
+      <ul class="bullets">
+        <li>Claude Code in Action</li>
+        <li>Building With Claude API</li>
+        <li>Acumatica REST API Developer</li>
+        <li>Acumatica OData Developer</li>
+      </ul>
     </div>
   </section>
 
-  <!-- ───────────────────────── CONTACT ───────────────────────── -->
-  <section class="section section--contact" id="contact" aria-labelledby="contactTitle">
-    <div class="container">
-      <p class="section__kicker reveal">06 — Contact</p>
-      <h2 class="section__title reveal" id="contactTitle">Contact</h2>
-      <p class="section__lede reveal">
-        I&rsquo;m open to roles and projects in system development, integration and enterprise web work.
-      </p>
-
-      <address class="contact">
-        <dl class="contact__item reveal">
+  <section class="sect" id="contact" aria-labelledby="contactTitle">
+    <h2 class="sect__label" id="contactTitle">Contact</h2>
+    <div class="sect__body">
+      <p class="sect__note">I&rsquo;m open to roles and projects in system development, integration and enterprise web work.</p>
+      <address>
+        <dl class="pairs">
           <dt>Email</dt>
           <dd><a href="mailto:muhammadalifizzuddindzali@gmail.com">muhammadalifizzuddindzali@gmail.com</a></dd>
-        </dl>
-        <dl class="contact__item reveal">
           <dt>Phone</dt>
           <dd><a href="tel:+601111984022">+60 11-1198 4022</a></dd>
-        </dl>
-        <dl class="contact__item reveal">
           <dt>LinkedIn</dt>
           <dd><a href="https://linkedin.com/in/alif-izzuddin/" target="_blank" rel="noopener noreferrer">linkedin.com/in/alif-izzuddin</a></dd>
-        </dl>
-        <dl class="contact__item reveal">
-          <dt>Location</dt>
-          <dd>Sri Damansara, W.P. Kuala Lumpur</dd>
+          <dt>Based in</dt>
+          <dd>Sri Damansara, Kuala Lumpur</dd>
         </dl>
       </address>
     </div>
@@ -444,17 +281,11 @@
 
 </main>
 
-<footer class="footer">
-  <div class="container footer__inner">
-    <p><small>&copy; <time id="year" datetime="2026">2026</time> Muhammad Alif Izzuddin</small></p>
-    <a href="#top" class="footer__top">Back to top &uarr;</a>
-  </div>
+<footer class="colophon page">
+  <p>&copy; <span id="year">2026</span> Muhammad Alif Izzuddin</p>
+  <a href="#top">Back to top</a>
 </footer>
 
-<a href="#top" class="to-top" id="toTop" aria-label="Back to top">
-  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5m0 0-6 6m6-6 6 6"/></svg>
-</a>
-
-<script src="script.js" defer></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
