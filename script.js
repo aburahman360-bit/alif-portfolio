@@ -2,7 +2,7 @@
  * Portfolio behaviour.
  *
  * Everything here is progressive enhancement: the page is fully readable with
- * JavaScript disabled (see the <noscript> block in index.html). Where the
+ * JavaScript disabled (reveals only hide content once .js is on <html>). Where the
  * browser supports CSS scroll-driven animations, the reveal and progress-bar
  * work is handed over to CSS entirely and this file does much less.
  */

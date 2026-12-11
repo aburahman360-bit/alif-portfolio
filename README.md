@@ -1,7 +1,7 @@
 # Muhammad Alif Izzuddin — Portfolio
 
-A static, dependency-free portfolio site built from my CV. No build step, no
-frameworks — open `index.html` in a browser to view it.
+A static portfolio site built from my CV. No build step and no dependencies:
+open `index.html` in a browser.
 
 ```
 index.html                      markup, metadata and JSON-LD
@@ -14,24 +14,24 @@ Muhammad-Alif-Izzuddin-CV.pdf   linked by the "Download CV" button
 
 ## HTML
 
-Semantic, valid HTML5 throughout: `<header>`/`<main>`/`<section>`/`<article>`/
+Semantic HTML5: `<header>`/`<main>`/`<section>`/`<article>`/
 `<address>`, `<time datetime>` on every date, `<dl>` for the stat and contact
 pairs, `<data value>` for the animated counters, and `<abbr title>` on acronyms
-(SDLC, UAT, MSSQL, ERP …) so the expansion is one hover or tap away.
+(SDLC, UAT, MSSQL, ERP) so readers can hover or tap for the full name.
 
 The `<head>` carries a description, Open Graph and Twitter card tags, per-scheme
-`theme-color`, a web app manifest and a `schema.org/Person` JSON-LD block, so
-search engines and link previews get structured data rather than guesses.
+`theme-color`, a web app manifest and a `schema.org/Person` JSON-LD block for
+search engines and link previews.
 
 ## CSS
 
-Written against modern CSS rather than workarounds:
+No preprocessor. The stylesheet uses:
 
 | Feature | Used for |
 | --- | --- |
 | `@layer` | Cascade order: reset → tokens → base → layout → components → utilities |
 | Native nesting | Grouping state and descendant rules with their component |
-| `:has()` | The project filter and the open-menu header state — no JavaScript |
+| `:has()` | The project filter and the open-menu header state, without JavaScript |
 | Container queries | Project cards adapt to their own width, not the viewport |
 | `subgrid` | Card headers, descriptions and tags line up across a row |
 | `@property` | Typed custom property so the hero glow can animate smoothly |
@@ -40,7 +40,7 @@ Written against modern CSS rather than workarounds:
 | Logical properties | `inline-size`, `margin-block`, `inset-inline` throughout |
 | `text-wrap: balance` | Headings break evenly instead of leaving orphans |
 
-Preference queries are respected: `prefers-color-scheme`,
+It honours `prefers-color-scheme`,
 `prefers-reduced-motion`, `prefers-contrast` and `prefers-reduced-transparency`.
 A print stylesheet lays the page out for paper and spells out link targets.
 
@@ -52,16 +52,16 @@ or system theme before first paint, so there is no flash of the wrong palette.
 
 ## JavaScript
 
-Every behaviour is progressive enhancement — with JS disabled a `<noscript>`
-rule switches the reveal animations off and the page reads normally. Where the
-browser supports scroll-driven CSS animations, the reveal and progress-bar work
-is handed to CSS and the script does less.
+The page works without it. Reveal animations only hide content once the
+script has added a `.js` class to `<html>`, so if the script is blocked or
+fails, everything stays visible. In browsers with scroll-driven animations, CSS
+runs the reveals and the progress bar and the script skips that work.
 
 ## Editing
 
 Content lives in `index.html`. To add a project, copy an `<article class="project">`
-block and set `data-focus` to any of `government`, `integration`, `maintenance` —
-the CSS filter picks it up automatically.
+block and set `data-focus` to any of `government`, `integration`, `maintenance`.
+The CSS filter picks it up with no other changes.
 
 ## Deploying to GitHub Pages
 
